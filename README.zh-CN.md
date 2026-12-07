@@ -188,7 +188,7 @@ HTTP Digest 传输层认证与 TLS 仍未实现——这是极简设备库的有
 
 ## 状态
 
-v0.3.0 —— API 接缝稳定；在 [Mi-Bee Studio](https://github.com/Mi-Bee-Studio)
+v0.3.1 —— API 接缝稳定；在 [Mi-Bee Studio](https://github.com/Mi-Bee-Studio)
 四块 ESP32/ESP32-S3 相机板上对 MiBee NVR 每日生产验证。客户端对应（Go）：
 [onvif-go](https://github.com/mickeyzzc/onvif-go)；兄弟设备端库（Rust）：
 [onvif-rs](https://github.com/mickeyzzc/onvif-rs)。
