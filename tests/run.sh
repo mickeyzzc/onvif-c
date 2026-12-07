@@ -38,10 +38,13 @@ echo "== core goldens =="
 $CC $CFLAGS -o /tmp/onvif_c_core test_core.c $CORE_SRCS
 /tmp/onvif_c_core
 
+echo "== conformance vectors =="
+python3 ../tools/gen_conformance.py
+
 echo "== port layer (ESP-IDF stubs) =="
 $CC $CFLAGS -Ihost_stubs -pthread -Wl,--wrap=time \
     -o /tmp/onvif_c_port \
-    test_port_main.c test_service.c test_events.c test_discovery.c \
+    test_port_main.c test_service.c test_events.c test_discovery.c test_conformance.c \
     host_stubs/onvif_fake.c \
     $CORE_SRCS $PORT_SRCS
 /tmp/onvif_c_port

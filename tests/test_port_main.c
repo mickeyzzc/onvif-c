@@ -18,6 +18,7 @@ int main(void)
     test_time_config_service();
     test_events();
     test_discovery();
+    test_conformance();
 
     printf("%d checks, %d failures\n", g_checks, g_failures);
     return g_failures == 0 ? 0 : 1;

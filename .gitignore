@@ -11,3 +11,4 @@ build-cov/
 *.gcno
 *.gcov
 AGENTS.md
+tests/generated_vectors.h
