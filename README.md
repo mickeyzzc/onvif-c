@@ -218,7 +218,7 @@ Semantic versioning; `ONVIF_C_VERSION` encodes it as
 
 ## Status
 
-v0.3.0 — API seam stable; production-tested daily at
+v0.3.1 — API seam stable; production-tested daily at
 [Mi-Bee Studio](https://github.com/Mi-Bee-Studio) on four ESP32/ESP32-S3
 camera boards against the MiBee NVR. Client counterpart (Go):
 [onvif-go](https://github.com/mickeyzzc/onvif-go); sibling device library
