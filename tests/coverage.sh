@@ -19,17 +19,19 @@ CORE_SRCS="../core/onvif_xml.c ../core/onvif_time.c ../core/onvif_wsse.c ../core
 PORT_SRCS="../esp_idf/onvif_c_service.c ../esp_idf/onvif_c_events.c ../esp_idf/onvif_c_discovery.c"
 CFLAGS="-std=c99 -Wall -Wextra -Werror -D_DEFAULT_SOURCE -g -O0 --coverage -Ihost_stubs"
 
+python3 ../tools/gen_conformance.py
+
 for s in $CORE_SRCS $PORT_SRCS; do
     $CC $CFLAGS -c "$s" -o "$OUT/$(basename "${s%.c}").o"
 done
 for s in test_core.c test_port_main.c test_service.c test_events.c \
-         test_discovery.c host_stubs/onvif_fake.c; do
+         test_discovery.c test_conformance.c host_stubs/onvif_fake.c; do
     $CC $CFLAGS -c "$s" -o "$OUT/$(basename "${s%.c}").o"
 done
 
 $CC --coverage -pthread -Wl,--wrap=time -o "$OUT/run_port" \
     "$OUT/test_port_main.o" "$OUT/test_service.o" "$OUT/test_events.o" \
-    "$OUT/test_discovery.o" "$OUT/onvif_fake.o" \
+    "$OUT/test_discovery.o" "$OUT/test_conformance.o" "$OUT/onvif_fake.o" \
     "$OUT/onvif_xml.o" "$OUT/onvif_time.o" "$OUT/onvif_wsse.o" "$OUT/onvif_probe.o" "$OUT/onvif_events_ring.o" \
     "$OUT/onvif_c_service.o" "$OUT/onvif_c_events.o" "$OUT/onvif_c_discovery.o"
 $CC --coverage -o "$OUT/run_core" \

@@ -34,5 +34,6 @@ void test_service(void);
 void test_time_config_service(void);
 void test_events(void);
 void test_discovery(void);
+void test_conformance(void);
 
 #endif /* ONVIF_TEST_UTIL_H */
