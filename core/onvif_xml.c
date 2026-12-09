@@ -522,11 +522,11 @@ int onvif_xml_video_sources(char *buf, size_t n, const char *token, int width, i
         token, frame_rate, width, height);
 }
 
-static int encoder_configuration_body(char *buf, size_t n, const char *token, int width, int height,
-                                      int frame_rate, int bitrate_kbps)
+static int encoder_configuration_body(char *buf, size_t n, const char *element, const char *token,
+                                      int width, int height, int frame_rate, int bitrate_kbps)
 {
     return snprintf(buf, n,
-                    "<trt:VideoEncoderConfiguration token=\"%s\">"
+                    "<trt:%s token=\"%s\">"
                     "<tt:Name>VideoEncoder_1</tt:Name>"
                     "<tt:UseCount>1</tt:UseCount>"
                     "<tt:Encoding>JPEG</tt:Encoding>"
@@ -540,8 +540,8 @@ static int encoder_configuration_body(char *buf, size_t n, const char *token, in
                     "<tt:EncodingInterval>1</tt:EncodingInterval>"
                     "<tt:BitrateLimit>%d</tt:BitrateLimit>"
                     "</tt:RateControl>"
-                    "</trt:VideoEncoderConfiguration>",
-                    token, width, height, frame_rate, bitrate_kbps);
+                    "</trt:%s>",
+                    element, token, width, height, frame_rate, bitrate_kbps, element);
 }
 
 int onvif_xml_video_encoder_configurations(char *buf, size_t n, const char *token, int width,
@@ -558,8 +558,8 @@ int onvif_xml_video_encoder_configurations(char *buf, size_t n, const char *toke
     if (off < 0 || (size_t)off >= n) {
         return off;
     }
-    off += encoder_configuration_body(buf + off, n - off, token, width, height, frame_rate,
-                                      bitrate_kbps);
+    off += encoder_configuration_body(buf + off, n - off, "Configurations", token, width, height,
+                                      frame_rate, bitrate_kbps);
     if (off < 0 || (size_t)off >= n) {
         return off;
     }
@@ -584,8 +584,8 @@ int onvif_xml_video_encoder_configuration(char *buf, size_t n, const char *token
     if (off < 0 || (size_t)off >= n) {
         return off;
     }
-    off += encoder_configuration_body(buf + off, n - off, token, width, height, frame_rate,
-                                      bitrate_kbps);
+    off += encoder_configuration_body(buf + off, n - off, "Configuration", token, width, height,
+                                      frame_rate, bitrate_kbps);
     if (off < 0 || (size_t)off >= n) {
         return off;
     }

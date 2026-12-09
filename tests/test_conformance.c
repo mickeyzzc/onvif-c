@@ -71,9 +71,6 @@ static int applicable(const conf_vector_t *v)
     if (strstr(v->id, "no-token")) {
         return 0; /* needs a credential-configured server */
     }
-    if (strstr(v->id, "get-video-encoder-configurations")) {
-        return 0; /* onvif-c#32: wrong response member name */
-    }
     for (int i = 0; served[i]; i++) {
         if (strstr(v->id, served[i])) {
             /* GetServiceCapabilities exists on device and media; both served. */
