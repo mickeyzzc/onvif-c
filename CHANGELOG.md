@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **media: GetVideoEncoderConfigurations answers `<trt:Configurations>` and
+  the singular answers `<trt:Configuration>` (issue #32)** - the response
+  member was a bare `<trt:VideoEncoderConfiguration>`, which is the *type*
+  name, not the WSDL element name; strict clients saw zero configurations.
+  Host golden tests updated; the conformance vector is no longer skipped.
+
 ## [v0.3.1] — 2026-10-29
 
 The advertisement-truth patch: capabilities and services no longer

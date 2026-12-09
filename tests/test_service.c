@@ -318,6 +318,7 @@ void test_service(void)
           "encoder configurations handled");
     CHECK_SUB(r.resp, "<trt:GetVideoEncoderConfigurationsResponse>", "encoder configs envelope");
     CHECK_SUB(r.resp, "<tt:Encoding>JPEG</tt:Encoding>", "encoder configs encoding");
+    CHECK_SUB(r.resp, "<trt:Configurations token=", "encoder configs member name");
 
     CHECK(post(u,
                "<trt:GetVideoEncoderConfiguration><trt:ConfigurationToken>t</"
@@ -325,6 +326,7 @@ void test_service(void)
                &r) == ESP_OK,
           "single encoder configuration handled");
     CHECK_SUB(r.resp, "GetVideoEncoderConfigurationResponse", "single encoder config envelope");
+    CHECK_SUB(r.resp, "<trt:Configuration token=", "single encoder config member name");
 
     CHECK(post(u, "<trt:GetVideoEncoderConfigurationOptions/>", &r) == ESP_OK,
           "encoder options handled");
