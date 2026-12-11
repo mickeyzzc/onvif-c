@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/mickeyzzc/onvif-c/actions/workflows/ci.yml/badge.svg)](https://github.com/mickeyzzc/onvif-c/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Coverage](https://img.shields.io/badge/line%20coverage-95%25-brightgreen.svg)](tests/coverage.sh)
+[![Coverage](https://img.shields.io/badge/line%20coverage-91%25-brightgreen.svg)](tests/coverage.sh)
 
 **ONVIF Device (server) library for ESP-IDF in plain C** — expose a camera to
 NVRs over SOAP + WS-Discovery + Pull-Point events with zero third-party
@@ -54,6 +54,32 @@ English | [中文](README.zh-CN.md)
 - **One-config integration seam** — everything board-specific (identity, IP,
   stream URI, runtime gates, HTTP port) stays behind `onvif_c_config_t`
   callbacks; nothing is hardcoded.
+
+## Performance and footprint
+
+**Positioning (decided 2026-12-11, issue #31): performance first.** onvif-c
+targets resource-constrained MCUs, so the core stays minimal and every
+optional capability is compiled in only when a build asks for it. A new
+feature must be able to compile out cleanly and justify its footprint
+against a consumer need; the size gate keeps that honest.
+
+| Build option (default) | `-D...=0` removes |
+| --- | --- |
+| `ONVIF_C_ENABLE_EVENTS` (1) | Pull-Point events service, motion ring, `/onvif/events_service` |
+| `ONVIF_C_ENABLE_WSSE` (1) | WS-Security UsernameToken verification (the auth gate becomes a pass-through) |
+| `ONVIF_C_ENABLE_MEDIA2` (1) | Media2 (ver20) face and its `/onvif/media2_service` advertisement |
+| `ONVIF_C_ENABLE_DISCOVERY` (1) | WS-Discovery responder task, Hello/Bye and mDNS |
+
+Set them in the hosting project (component options, `target_compile_definitions`
+or the compiler command line, e.g. `idf.py -DONVIF_C_ENABLE_EVENTS=OFF build`).
+Runtime gates (`events_enabled`, `auth_password`, `mdns_hostname`, ...) still
+apply when a feature is built in.
+
+`tools/check_size.sh` (CI, gcc) compiles the library at `-Os` in the full and
+all-off configurations and fails on unexpected growth or when the all-off
+build stops being clearly smaller; the baseline is `tools/size_baseline.txt`.
+The host proxy currently measures 16,410 bytes full vs 8,616 bytes all-off
+(52%).
 
 ## Usage
 

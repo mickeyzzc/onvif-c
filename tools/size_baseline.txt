@@ -1,0 +1,9 @@
+# onvif-c flash footprint baseline (issue #31).
+#
+# Metric: .text + .rodata + .data of the library objects, compiled for the
+# host with stubs, -Os (see tools/check_size.sh).
+# Recorded 2026-12-11 with the CI gcc on ubuntu-latest, host stubs, -Os.
+# Update in the same commit as an intended size change.
+compiler gcc
+full 16410
+minimal 8616

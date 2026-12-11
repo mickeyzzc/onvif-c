@@ -18,6 +18,27 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
+
+#if !ONVIF_C_ENABLE_EVENTS
+/* Compiled out (performance first): the public entry points stay as
+ * cheap no-ops so the API surface never changes between builds. */
+void onvif_c_motion(bool active, uint8_t score)
+{
+    (void)active;
+    (void)score;
+}
+
+bool onvif_c_events_subscribed(void)
+{
+    return false;
+}
+
+esp_err_t onvif_c_events_register(httpd_handle_t server)
+{
+    (void)server;
+    return ESP_OK;
+}
+#else
 #include <time.h>
 
 #define EV_RESP_MAX 2048
@@ -357,3 +378,5 @@ esp_err_t onvif_c_events_register(httpd_handle_t server)
     ESP_LOGI(TAG, "Registered /onvif/events_service (Pull-Point, MotionAlarm)");
     return ESP_OK;
 }
+
+#endif /* ONVIF_C_ENABLE_EVENTS */

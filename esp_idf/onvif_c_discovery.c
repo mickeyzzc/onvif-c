@@ -31,6 +31,19 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+#if !ONVIF_C_ENABLE_DISCOVERY
+/* Compiled out (performance first): no UDP task, no mDNS. */
+esp_err_t onvif_c_discovery_start(void)
+{
+    return ESP_OK;
+}
+
+esp_err_t onvif_c_discovery_stop(void)
+{
+    return ESP_OK;
+}
+#else
+
 static const char *TAG = "onvif_c_disc";
 
 #define ONVIF_DISCOVERY_PORT  3702
@@ -415,3 +428,5 @@ esp_err_t onvif_c_discovery_stop(void)
     ESP_LOGI(TAG, "WS-Discovery stopped");
     return ESP_OK;
 }
+
+#endif /* ONVIF_C_ENABLE_DISCOVERY */
