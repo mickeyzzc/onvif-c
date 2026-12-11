@@ -171,8 +171,9 @@ HTTP Digest 传输层认证与 TLS 仍未实现——这是极简设备库的有
 
 | 门禁 | 命令 | 强制内容 |
 | --- | --- | --- |
-| 宿主机测试 | `tests/run.sh` | 213 项检查：core 金样本字节 + 经桩件驱动的完整 esp_idf 移植层 |
-| 覆盖率 | `tests/coverage.sh` | `core/` + `esp_idf/` 行覆盖 ≥80%（当前 95%） |
+| 宿主机测试 | `tests/run.sh` | 479 项检查：core 金样本字节 + 经桩件驱动的完整 esp_idf 移植层 + 共享 ONVIF 向量，另含全关配置编译矩阵 |
+| 覆盖率 | `tests/coverage.sh` | `core/` + `esp_idf/` 行覆盖 ≥80%（当前 91%） |
+| 体积 | `tools/check_size.sh` | 全开/全关构建体积对照 `tools/size_baseline.txt` |
 | 代码风格 | `tools/check_style.sh` | clang-format 干净（锁定 `clang-format==22.1.8`，见 `.clang-format`） |
 | 仓库卫生 | `tools/check-repo-hygiene.sh` | 不跟踪垃圾/涉密文件 |
 
