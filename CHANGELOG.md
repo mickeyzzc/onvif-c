@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+### Added
+
+- **Compile-time feature selection (issue #31)** - `ONVIF_C_ENABLE_EVENTS`,
+  `ONVIF_C_ENABLE_WSSE`, `ONVIF_C_ENABLE_MEDIA2`, `ONVIF_C_ENABLE_DISCOVERY`
+  (default 1). Turning one off removes its code, strings and RAM; the public
+  API stays declared with cheap no-ops. GetServices no longer advertises a
+  compiled-out Media2 face.
+- **Footprint regression gate** - `tools/check_size.sh` + baseline: CI fails
+  on unexpected growth and on an all-off build that is not clearly smaller
+  than the full one.
+- Performance-first positioning recorded in both READMEs (issue #31).
+
 ### Fixed
 
 - **media: GetVideoEncoderConfigurations answers `<trt:Configurations>` and

@@ -75,6 +75,11 @@ SOAP but stays quiet on discovery; `cfg->http_port` flows into every
 advertised URI (capabilities XAddrs, ProbeMatches/Hello XAddrs, the
 Pull-Point subscription address) — nothing hardcodes `:80`.
 
+Footprint is a build-time choice: `ONVIF_C_ENABLE_EVENTS`, `_WSSE`,
+`_MEDIA2` and `_DISCOVERY` (all default 1) can be set to 0 to compile an
+optional service out entirely; `tools/check_size.sh` guards the resulting
+footprint. Runtime gates still apply when a service is built in.
+
 ## Architecture
 
 ```mermaid

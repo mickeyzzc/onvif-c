@@ -37,7 +37,8 @@ int onvif_xml_snapshot_uri(char *buf, size_t n, const char *uri);
 
 /** GetServices — list the served services (Device/Media/Analytics,
  *  + Events when built with events) with Namespace + XAddr. */
-int onvif_xml_services(char *buf, size_t n, const char *ip, unsigned port, bool events);
+int onvif_xml_services(char *buf, size_t n, const char *ip, unsigned port, bool events,
+                       bool media2);
 /** GetScopes — the resolved discovery scopes as Fixed/ScopeItem pairs. */
 int onvif_xml_get_scopes(char *buf, size_t n, const char *scopes);
 /** SystemReboot — protocol-level answer only (host decides side effects). */

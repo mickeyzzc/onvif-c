@@ -363,7 +363,7 @@ int onvif_xml_pull_close(char *buf, size_t n, const char *now, const char *termi
 /*  Device service completions (issue #13)                             */
 /* ------------------------------------------------------------------ */
 
-int onvif_xml_services(char *buf, size_t n, const char *ip, unsigned port, bool events)
+int onvif_xml_services(char *buf, size_t n, const char *ip, unsigned port, bool events, bool media2)
 {
     int off = snprintf(buf, n,
                        "<?xml version=\"1.0\" encoding=\"utf-8\"?>"
@@ -399,16 +399,22 @@ int onvif_xml_services(char *buf, size_t n, const char *ip, unsigned port, bool 
             return off;
         }
     }
+    if (media2) {
+        off += snprintf(buf + off, n - off,
+                        "<tds:Service>"
+                        "<tds:Namespace>http://www.onvif.org/ver20/media/wsdl</tds:Namespace>"
+                        "<tds:XAddr>http://%s:%u/onvif/media2_service</tds:XAddr>"
+                        "<tds:Version><tt:Major>2</tt:Major><tt:Minor>5</tt:Minor></tds:Version>"
+                        "</tds:Service>",
+                        ip, port);
+        if (off < 0 || (size_t)off >= n) {
+            return off;
+        }
+    }
     off += snprintf(buf + off, n - off,
-                    "<tds:Service>"
-                    "<tds:Namespace>http://www.onvif.org/ver20/media/wsdl</tds:Namespace>"
-                    "<tds:XAddr>http://%s:%u/onvif/media2_service</tds:XAddr>"
-                    "<tds:Version><tt:Major>2</tt:Major><tt:Minor>5</tt:Minor></tds:Version>"
-                    "</tds:Service>"
                     "</tds:GetServicesResponse>"
                     "</soap:Body>"
-                    "</soap:Envelope>",
-                    ip, port);
+                    "</soap:Envelope>");
     return off;
 }
 

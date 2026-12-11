@@ -51,6 +51,10 @@ jobs:
       - run: tests/run.sh
         env:
           CC: ${{ matrix.cc }}
+      # performance-first gate (issue #31): the gcc baseline pins the
+      # full/minimal footprint; see tools/size_baseline.txt
+      - if: matrix.cc == 'gcc'
+        run: tools/check_size.sh
 
   idf-build:
     runs-on: ubuntu-latest

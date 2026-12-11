@@ -728,9 +728,13 @@ int main(void)
     test_ring();
 
     /* ---- completion batch checks ---- */
-    int n = onvif_xml_services(g, sizeof g, "192.0.2.134", 8080, false);
+    int n = onvif_xml_services(g, sizeof g, "192.0.2.134", 8080, false, true);
     CHECK(n > 0 && (size_t)n < sizeof g, "services_noev built");
     CHECK_STR(g, G_NEW_SERVICES, "services_noev golden");
+    /* A compiled-out Media2 face must not be advertised (dangling XAddr). */
+    n = onvif_xml_services(g, sizeof g, "192.0.2.134", 8080, false, false);
+    CHECK(n > 0 && (size_t)n < sizeof g, "services_no_media2 built");
+    CHECK(strstr(g, "/onvif/media2_service") == NULL, "media2 XAddr absent when off");
     n = onvif_xml_system_reboot(g, sizeof g);
     CHECK(n > 0 && (size_t)n < sizeof g, "reboot built");
     CHECK_STR(g, G_NEW_REBOOT, "reboot golden");

@@ -74,6 +74,10 @@ IP 回调返回 `NULL`/`"0.0.0.0"` 期间，库继续应答 SOAP 但在发现面
 ProbeMatches/Hello XAddrs、Pull-Point 订阅地址）——没有任何地方硬编码
 `:80`。
 
+体积是构建期选择：`ONVIF_C_ENABLE_EVENTS`、`_WSSE`、`_MEDIA2`、`_DISCOVERY`
+（默认均为 1）可设为 0，把可选服务整体编译排除；`tools/check_size.sh`
+守护由此得到的占用。能力编入后，运行时门控仍然生效。
+
 ## 架构
 
 ```mermaid

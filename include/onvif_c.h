@@ -36,6 +36,31 @@ extern "C" {
 /* Bump on API/behavior changes: major*10000 + minor*100 + patch. */
 #define ONVIF_C_VERSION 301
 
+/* ---- compile-time feature selection (performance first) ----------------
+ * onvif-c targets MCUs, so every optional capability is compiled in only
+ * when the build asks for it. 1 = built in (default: full surface), 0 =
+ * removed from the binary entirely (no code, no strings, no RAM).
+ * Runtime gates (events_enabled, auth_password, mdns_hostname, ...) still
+ * apply on top when a feature is compiled in.
+ *
+ * Define these in the hosting project (CMake: target_compile_definitions,
+ * or the ONVIF_C_ENABLE_* component options) or on the compiler command
+ * line. The public API below stays declared either way; compiled-out
+ * calls become cheap no-ops.
+ */
+#ifndef ONVIF_C_ENABLE_EVENTS
+#define ONVIF_C_ENABLE_EVENTS 1
+#endif
+#ifndef ONVIF_C_ENABLE_WSSE
+#define ONVIF_C_ENABLE_WSSE 1
+#endif
+#ifndef ONVIF_C_ENABLE_MEDIA2
+#define ONVIF_C_ENABLE_MEDIA2 1
+#endif
+#ifndef ONVIF_C_ENABLE_DISCOVERY
+#define ONVIF_C_ENABLE_DISCOVERY 1
+#endif
+
 typedef struct {
     /* ---- identity (strings copied by reference; must outlive onvif_c_start) ---- */
     const char *manufacturer;     /* NULL -> "MiBee"                          */

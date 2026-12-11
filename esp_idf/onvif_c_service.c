@@ -6,10 +6,14 @@
  */
 
 #include "onvif_c_port.h"
+#if ONVIF_C_ENABLE_EVENTS
 #include "onvif_c_events.h"
+#endif
 #include "../core/onvif_xml.h"
 #include "../core/onvif_time.h"
+#if ONVIF_C_ENABLE_WSSE
 #include "../core/onvif_wsse.h"
+#endif
 #include "esp_http_server.h"
 #include "esp_log.h"
 #include "esp_err.h"
@@ -78,7 +82,11 @@ const char *onvif_c_cfg_scopes(void)
 
 bool onvif_c_cfg_has_events(void)
 {
+#if !ONVIF_C_ENABLE_EVENTS
+    return false; /* compiled out: never advertise a handler that is absent */
+#else
     return s_cfg.events_enabled != NULL;
+#endif
 }
 
 /* ------------------------------------------------------------------ */
@@ -285,8 +293,9 @@ static esp_err_t dispatch_device_action(httpd_req_t *req, const char *body)
         return handle_get_capabilities(req);
     }
     if (strstr(body, "GetServices")) {
-        SEND_BUILT(req, onvif_xml_services(resp_, ONVIF_C_RESP_MAX, onvif_c_cfg_ip(),
-                                           s_cfg.http_port, onvif_c_cfg_has_events()));
+        SEND_BUILT(req,
+                   onvif_xml_services(resp_, ONVIF_C_RESP_MAX, onvif_c_cfg_ip(), s_cfg.http_port,
+                                      onvif_c_cfg_has_events(), (bool)ONVIF_C_ENABLE_MEDIA2));
     }
     if (strstr(body, "GetScopes")) {
         SEND_BUILT(req, onvif_xml_get_scopes(resp_, ONVIF_C_RESP_MAX, onvif_c_cfg_scopes()));
@@ -367,10 +376,17 @@ static esp_err_t dispatch_media_action(httpd_req_t *req, const char *body)
 /*  Authentication gate (issue #17)                                    */
 /* ------------------------------------------------------------------ */
 
+#if ONVIF_C_ENABLE_WSSE
 static onvif_wsse_nonce_cache_t s_nonce_cache;
+#endif
 
 bool onvif_c_auth_gate(httpd_req_t *req, const char *body)
 {
+#if !ONVIF_C_ENABLE_WSSE
+    (void)req;
+    (void)body;
+    return true; /* compiled out: open-LAN behavior, no token code linked */
+#else
     const onvif_c_config_t *cfg = onvif_c_cfg();
     if (!cfg || !cfg->auth_password) {
         return true; /* feature absent — historical open behavior */
@@ -399,8 +415,10 @@ bool onvif_c_auth_gate(httpd_req_t *req, const char *body)
     free(resp);
     ESP_LOGW(TAG, "WS-Security rejected (status %d)", (int)st);
     return false;
+#endif
 }
 
+#if ONVIF_C_ENABLE_MEDIA2
 static esp_err_t dispatch_media2_action(httpd_req_t *req, const char *body)
 {
     if (!body) {
@@ -437,6 +455,7 @@ static esp_err_t media2_service_handler(httpd_req_t *req)
     free(body);
     return ret;
 }
+#endif /* ONVIF_C_ENABLE_MEDIA2 */
 
 static esp_err_t device_service_handler(httpd_req_t *req)
 {
@@ -506,18 +525,22 @@ esp_err_t onvif_c_start(httpd_handle_t httpd, const onvif_c_config_t *cfg)
         return ret;
     }
 
+#if ONVIF_C_ENABLE_MEDIA2
     /* Media2 minimal face (issue #18): the Profile-T entry path. */
     ret = register_one(httpd, "/onvif/media2_service", media2_service_handler);
     if (ret != ESP_OK) {
         return ret;
     }
+#endif
 
+#if ONVIF_C_ENABLE_EVENTS
     if (onvif_c_cfg_has_events()) {
         ret = onvif_c_events_register(httpd);
         if (ret != ESP_OK) {
             return ret;
         }
     }
+#endif
 
     return onvif_c_discovery_start();
 }

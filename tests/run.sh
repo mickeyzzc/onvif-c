@@ -34,6 +34,15 @@ for readme in ../README.md ../README.zh-CN.md; do
 done
 echo "docs freshness OK ($EXPECTED)"
 
+echo "== feature matrix (all optional features compiled out) =="
+for src in $CORE_SRCS $PORT_SRCS; do
+    $CC $CFLAGS -Ihost_stubs \
+        -DONVIF_C_ENABLE_EVENTS=0 -DONVIF_C_ENABLE_WSSE=0 \
+        -DONVIF_C_ENABLE_MEDIA2=0 -DONVIF_C_ENABLE_DISCOVERY=0 \
+        -c "$src" -o "/tmp/onvif_c_min_$(basename "$src" .c).o"
+done
+echo "feature matrix OK"
+
 echo "== core goldens =="
 $CC $CFLAGS -o /tmp/onvif_c_core test_core.c $CORE_SRCS
 /tmp/onvif_c_core

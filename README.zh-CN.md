@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/mickeyzzc/onvif-c/actions/workflows/ci.yml/badge.svg)](https://github.com/mickeyzzc/onvif-c/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Coverage](https://img.shields.io/badge/line%20coverage-95%25-brightgreen.svg)](tests/coverage.sh)
+[![Coverage](https://img.shields.io/badge/line%20coverage-91%25-brightgreen.svg)](tests/coverage.sh)
 
 [English](README.md) | 中文
 
@@ -39,6 +39,27 @@ Pull-Point 事件把相机交给 NVR，零第三方依赖，代码占用 ~10 KB�
   （无 TLS 时不安全）。默认不启用——开放局域网行为不变。
 - **单一配置接缝** —— 板级差异（身份、IP、流地址、运行时开关、HTTP 端口）
   全部收敛到 `onvif_c_config_t` 回调，零硬编码。
+
+## 性能与占用
+
+**定位（2026-12-11 决定，issue #31）：性能优先。** onvif-c 面向资源受限的
+MCU，核心保持最小，每个可选能力只在实际构建需要时才编入。新功能必须能干净地
+编译排除，并针对真实的消费者需求论证其占用；体积门禁负责守住这条线。
+
+| 构建选项（默认） | `-D...=0` 移除 |
+| --- | --- |
+| `ONVIF_C_ENABLE_EVENTS` (1) | Pull-Point 事件服务、事件环、`/onvif/events_service` |
+| `ONVIF_C_ENABLE_WSSE` (1) | WS-Security UsernameToken 校验（鉴权门变为直通） |
+| `ONVIF_C_ENABLE_MEDIA2` (1) | Media2 (ver20) 面及其 `/onvif/media2_service` 声明 |
+| `ONVIF_C_ENABLE_DISCOVERY` (1) | WS-Discovery 应答任务、Hello/Bye 与 mDNS |
+
+在宿主工程中设置（组件选项、`target_compile_definitions` 或编译命令，例如
+`idf.py -DONVIF_C_ENABLE_EVENTS=OFF build`）。能力编入后，运行时门
+（`events_enabled`、`auth_password`、`mdns_hostname` 等）仍然生效。
+
+`tools/check_size.sh`（CI，gcc）以 `-Os` 分别编译全开与全关配置，体积异常增长
+或全关配置不再明显更小时失败；基线在 `tools/size_baseline.txt`。当前主机代理
+测量：全开 16,410 字节，全关 8,616 字节（52%）。
 
 ## 用法
 
