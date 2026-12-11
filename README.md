@@ -199,8 +199,9 @@ Everything the library ships is developed test-first and gated in CI:
 
 | Gate | Command | What it enforces |
 | --- | --- | --- |
-| Host tests | `tests/run.sh` | 213 checks: core golden bytes + the full ESP-IDF port layer driven through stubs |
-| Coverage | `tests/coverage.sh` | ≥80% line coverage over `core/` + `esp_idf/` (currently 95%) |
+| Host tests | `tests/run.sh` | 479 checks: core golden bytes + the full ESP-IDF port layer driven through stubs + the shared ONVIF vectors, plus an all-gates-off compile matrix |
+| Coverage | `tests/coverage.sh` | ≥80% line coverage over `core/` + `esp_idf/` (currently 91%) |
+| Footprint | `tools/check_size.sh` | full vs all-off build size against `tools/size_baseline.txt` |
 | Style | `tools/check_style.sh` | clang-format clean (pinned `clang-format==22.1.8`, see `.clang-format`) |
 | Hygiene | `tools/check-repo-hygiene.sh` | no junk/secret files tracked |
 
